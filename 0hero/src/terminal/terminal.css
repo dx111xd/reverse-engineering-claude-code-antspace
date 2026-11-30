@@ -1,0 +1,23 @@
+/* Terminál — pozadí přechod z §6 (tmavě hnědá → šedočerná) */
+.term-host {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background:
+    linear-gradient(135deg, var(--term-bg-1) 0%, var(--term-bg-2) 55%, var(--term-bg-3) 100%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 1px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+/* xterm viewport scrollbar stylizace */
+.term-host .xterm-viewport::-webkit-scrollbar { width: 10px; }
+.term-host .xterm-viewport::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
+.term-host .xterm-viewport { scrollbar-width: thin; }
+
+.term-host .xterm { height: 100%; }
