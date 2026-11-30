@@ -43,8 +43,6 @@ export async function checkKernelSupport(): Promise<SupportResult> {
 
 export interface BootOptions {
   distro?: string
-  /** Síť je ve výchozím stavu VYPNUTÁ (prompt §2). Cvičné cíle běží na 127.0.0.1 uvnitř VM. */
-  net?: false
 }
 
 /** Nabootuje jádro (jen jednou). Vrací stejný handle při opakovaném volání. */
@@ -54,11 +52,11 @@ export function bootKernel(opts: BootOptions = {}): Promise<KernelVM> {
 
   vmPromise = (async () => {
     const web = await import('unkernel/web')
+    // Síť je VYPNUTÁ: vynecháním `net` (prompt §2 — „Networking is off unless you pass net").
     // worker:false = běh na hlavním vlákně (stabilní). Worker režim je experimentální;
     // zapneme ho později jen při crossOriginIsolated. cpus:1 nevyžaduje SharedArrayBuffer.
     const vm = (await web.createKernel({
       distro: currentDistro,
-      net: false,
       worker: false,
       cpus: 1,
     })) as unknown as KernelVM

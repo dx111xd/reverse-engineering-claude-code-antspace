@@ -48,6 +48,33 @@ const SCHEMAS: Record<string, { nodes: FlowNode[]; caption: string }> = {
       { role: 'VÝSLEDEK', title: 'Čistý start', sub: 'připraveno', kind: 'result' },
     ],
   },
+  'tool-categories': {
+    caption: 'Nástroje se dají poskládat podle fáze testu — od rozhlédnutí po úklid.',
+    nodes: [
+      { role: 'PRŮZKUM', title: 'Mapování', sub: 'nmap, netcat', kind: 'neutral' },
+      { role: 'ÚTOK', title: 'Zneužití', sub: 'web, služby', kind: 'target' },
+      { role: 'HESLA', title: 'Lámání', sub: 'john, hydra', kind: 'tool' },
+      { role: 'ZÁVĚR', title: 'Report', sub: 'co a jak spravit', kind: 'result' },
+    ],
+  },
+  'ethics-scope': {
+    caption: 'Bez tří věcí to není test: povolení, jasný rozsah a mez, kterou nepřekročíš.',
+    nodes: [
+      { role: 'POVOLENÍ', title: 'Souhlas', sub: 'písemně', kind: 'actor' },
+      { role: 'ROZSAH', title: 'Co a kde', sub: 'jen dohodnuté cíle', kind: 'tool' },
+      { role: 'MEZE', title: 'Pravidla', sub: 'co se nesmí', kind: 'target' },
+      { role: 'VÝSTUP', title: 'Report', sub: 'nálezy + náprava', kind: 'result' },
+    ],
+  },
+  'vlastni-lab': {
+    caption: 'Vlastní laboratoř = bezpečné hřiště, kde smíš útočit, protože je tvoje.',
+    nodes: [
+      { role: 'TY', title: 'Útočný stroj', sub: 'Kali / garáž', kind: 'actor' },
+      { role: 'SÍŤ', title: 'Oddělená', sub: 'nic ven', kind: 'neutral' },
+      { role: 'CÍL', title: 'Zranitelný stroj', sub: 'Juice Shop…', kind: 'target' },
+      { role: 'VÝSLEDEK', title: 'Učení beze škod', sub: 'legálně', kind: 'result' },
+    ],
+  },
   'software-sprava': {
     caption: 'Software se v Linuxu neinstaluje z webu — bereš ho ze správce balíčků.',
     nodes: [
