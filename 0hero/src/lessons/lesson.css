@@ -1,0 +1,204 @@
+/* ===================== lekce ===================== */
+.lesson { display: flex; flex-direction: column; gap: 20px; }
+.lesson-head { }
+.lesson-crumb {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lesson-h1 {
+  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+  margin: 0.15em 0 0.25em;
+  line-height: 1.1;
+}
+.lesson-meta { display: flex; gap: 14px; color: var(--muted); font-size: 0.85rem; }
+.lesson-complete { color: var(--term-string); }
+
+/* ===================== schéma (SVG) ===================== */
+.lesson-schema { margin: 2px 0; }
+.schema {
+  margin: 0;
+  background: linear-gradient(135deg, #16110e, #1a1614);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 10px 10px 12px;
+}
+.schema-svg { width: 100%; height: auto; display: block; }
+.schema-role { fill: var(--brass); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.1em; }
+.schema-title { font-family: var(--font-text); font-weight: 600; font-size: 16px; }
+.schema-sub { fill: var(--muted); font-family: var(--font-text); font-size: 12px; }
+.schema-cap {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ===================== karty ===================== */
+.lesson-cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+}
+.card-h { font-size: 1.05rem; margin: 0 0 0.4em; color: var(--brass); font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
+.card p { margin: 0.5em 0; color: #d8cfc0; }
+.card p:first-of-type { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.inl-code {
+  background: #0f0c0b;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.05em 0.38em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--term-path);
+}
+
+/* ===================== proč / jak se bránit ===================== */
+.sec-h { font-size: 1.1rem; margin: 0 0 0.4em; font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
+.why, .defense {
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  border-left: 3px solid;
+}
+.why { background: rgba(127, 183, 190, 0.07); border-color: var(--term-flag); }
+.why-h { color: var(--term-flag); }
+.defense { background: rgba(169, 193, 129, 0.07); border-color: var(--term-string); }
+.def-h { color: var(--term-string); }
+.why p, .defense p { color: #d8cfc0; margin: 0.4em 0; }
+.why p:last-child, .defense p:last-child { margin-bottom: 0; }
+
+/* ===================== příkazy ===================== */
+.cmd-block { margin: 8px 0; }
+.cmd-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #0f0c0b;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 9px 10px;
+}
+.cmd-code { flex: 1; font-size: 0.85rem; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.cmd-prompt { color: var(--term-prompt); user-select: none; }
+.cmd-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.btn-chip {
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3em 0.55em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-chip:hover:not(:disabled) { border-color: var(--brass-dim); }
+.btn-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-chip-ghost { padding: 0.3em 0.45em; }
+.cmd-note { color: var(--muted); font-size: 0.8rem; margin: 4px 2px 0; }
+
+/* zvýraznění syntaxe (§6) */
+.h-cmd { color: var(--term-cmd); }
+.h-flag { color: var(--term-flag); }
+.h-string { color: var(--term-string); }
+.h-path { color: var(--term-path); }
+.h-comment { color: var(--term-comment); font-style: italic; }
+.h-op { color: var(--term-warn); }
+.h-arg { color: var(--term-text); }
+
+/* ===================== cvičení ===================== */
+.exercise {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  border-top: 2px solid var(--brass-dim);
+}
+.exercise.pass { border-top-color: var(--term-string); }
+.exercise.fail { border-top-color: var(--term-error); }
+.ex-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.ex-title { font-size: 1.05rem; margin: 0; font-family: var(--font-text); font-weight: 600; }
+.ex-ico { color: var(--brass); }
+.sim-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #120f0d;
+  background: var(--term-warn);
+  border-radius: 4px;
+  padding: 0.15em 0.5em;
+  font-weight: 700;
+}
+.ex-pass-badge { color: var(--term-string); font-size: 0.85rem; margin-left: auto; }
+.ex-brief p { color: #d8cfc0; margin: 0.4em 0; }
+.ex-cmds { margin: 10px 0; }
+.ex-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.ex-hints { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.hint {
+  background: rgba(200, 161, 90, 0.08);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #d8cfc0;
+}
+.hint-ico { margin-right: 4px; }
+.ex-msg { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-sm); font-size: 0.92rem; }
+.ex-msg.pass { background: rgba(169, 193, 129, 0.12); color: var(--term-string); border: 1px solid rgba(169, 193, 129, 0.3); }
+.ex-msg.fail { background: rgba(229, 112, 95, 0.1); color: var(--term-error); border: 1px solid rgba(229, 112, 95, 0.3); }
+
+/* ===================== kvíz ===================== */
+.quiz {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+}
+.quiz-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.quiz-title { font-size: 1.1rem; margin: 0; font-family: var(--font-text); font-weight: 600; }
+.quiz-score { color: var(--muted); font-size: 0.82rem; }
+.quiz-done { color: var(--term-string); }
+.quiz-q { margin: 14px 0; }
+.quiz-qtext { font-weight: 500; margin-bottom: 8px; }
+.quiz-choices { display: flex; flex-direction: column; gap: 6px; }
+.quiz-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 9px 11px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 0.92rem;
+  transition: border-color 0.12s;
+}
+.quiz-choice:hover:not(:disabled) { border-color: var(--brass-dim); }
+.quiz-choice:disabled { cursor: default; }
+.quiz-choice.correct { border-color: var(--term-string); background: rgba(169, 193, 129, 0.1); }
+.quiz-choice.wrong { border-color: var(--term-error); background: rgba(229, 112, 95, 0.1); }
+.quiz-choice.dim { opacity: 0.55; }
+.choice-mark { color: var(--brass); flex-shrink: 0; }
+.quiz-choice.correct .choice-mark { color: var(--term-string); }
+.quiz-choice.wrong .choice-mark { color: var(--term-error); }
+.quiz-explain {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+}
+.quiz-explain.ok { color: var(--term-string); background: rgba(169, 193, 129, 0.08); }
+.quiz-explain.no { color: #e0cfae; background: rgba(229, 154, 76, 0.08); }
+
+/* ===================== kam dál ===================== */
+.further { color: var(--muted); }
+.further-list { margin: 8px 0 0; padding-left: 18px; }
+.further-list li { margin: 6px 0; }
+.further-note { color: var(--muted); font-size: 0.9em; }

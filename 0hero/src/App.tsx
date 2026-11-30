@@ -1,52 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Logo from './components/Logo'
-import TerminalView, { type TerminalApi } from './terminal/TerminalView'
-import {
-  bootKernel,
-  checkKernelSupport,
-  resetKernel,
-  type KernelVM,
-  type SupportResult,
-} from './kernel/kernel'
+import Garage from './components/Garage'
+import LessonNav from './components/LessonNav'
+import LessonView from './lessons/LessonView'
+import { findLesson, firstLessonId, lessonNeighbors, levels } from './content'
+import { isLessonComplete, useProgress } from './state/progress'
 
-type BootState = 'idle' | 'booting' | 'running' | 'error'
+type MobileTab = 'lekce' | 'terminal'
 
 export default function App() {
-  const [support, setSupport] = useState<SupportResult | null>(null)
-  const [bootState, setBootState] = useState<BootState>('idle')
-  const [vm, setVm] = useState<KernelVM | null>(null)
-  const [bootError, setBootError] = useState<string | null>(null)
-  const termApi = useRef<TerminalApi | null>(null)
+  const [activeId, setActiveId] = useState<string>(() => firstLessonId())
+  const [navOpen, setNavOpen] = useState(false)
+  const [mobileTab, setMobileTab] = useState<MobileTab>('lekce')
+  const progress = useProgress()
 
-  useEffect(() => {
-    let alive = true
-    checkKernelSupport().then((s) => alive && setSupport(s))
-    return () => {
-      alive = false
-    }
-  }, [])
+  const lesson = useMemo(() => findLesson(activeId), [activeId])
+  const { prev, next } = useMemo(() => lessonNeighbors(activeId), [activeId])
 
-  async function startEngine() {
-    setBootState('booting')
-    setBootError(null)
-    try {
-      const booted = await bootKernel()
-      setVm(booted)
-      setBootState('running')
-    } catch (e) {
-      setBootError(e instanceof Error ? e.message : String(e))
-      setBootState('error')
-    }
+  // počet hotových lekcí Úrovně 0 (pro pilulku)
+  const level0 = levels[0]
+  const l0Lessons = level0.modules.flatMap((m) => m.lessons)
+  const l0Done = l0Lessons.filter((l) => isLessonComplete(progress, l)).length
+
+  function go(id?: string) {
+    if (!id) return
+    setActiveId(id)
+    setMobileTab('lekce')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-
-  async function resetGarage() {
-    setBootState('idle')
-    setVm(null)
-    termApi.current = null
-    await resetKernel()
-  }
-
-  const supportBlocked = support && !support.ok
 
   return (
     <div className="app-shell">
@@ -56,7 +37,9 @@ export default function App() {
           <span className="brand-sub">učebnice pentestingu · noir garáž</span>
         </div>
         <nav className="level-pills" aria-label="Úrovně">
-          <span className="pill pill-active">0 · Poslíček</span>
+          <span className="pill pill-active">
+            0 · Poslíček <span className="pill-count">{l0Done}/{l0Lessons.length}</span>
+          </span>
           <span className="pill pill-locked">1 · Řidič</span>
           <span className="pill pill-locked">2 · Pravá ruka</span>
           <span className="pill pill-locked">3 · Kápo</span>
@@ -66,105 +49,69 @@ export default function App() {
 
       <div className="deco-rule" />
 
-      <main className="app-main">
-        {/* levý sloupec — lekce / úvod (zatím úvodní karta) */}
-        <section className="col-lesson panel">
-          <h1 className="lesson-title">Vítej v garáži, Tommy.</h1>
-          <p className="lede">
-            Tohle není hra. Za tím terminálem vpravo běží <strong>skutečný Linux</strong> —
-            opravdové jádro přímo v prohlížeči. Žádná atrapa. Co napíšeš, to se fakt stane.
-          </p>
-          <p>
-            Projedeme to spolu od úplných základů až po kompletní test cvičného stroje.
-            Síť je schválně vypnutá — všechno cvičíme bezpečně uvnitř téhle garáže, na{' '}
-            <code>127.0.0.1</code>. Nikdy ne na cizím.
-          </p>
+      {/* mobilní záložky */}
+      <div className="mobile-tabs">
+        <button
+          className={`mtab ${mobileTab === 'lekce' ? 'active' : ''}`}
+          onClick={() => setMobileTab('lekce')}
+        >
+          📖 Lekce
+        </button>
+        <button
+          className={`mtab ${mobileTab === 'terminal' ? 'active' : ''}`}
+          onClick={() => setMobileTab('terminal')}
+        >
+          ▸ Terminál
+        </button>
+      </div>
 
-          <div className="note note-brass">
-            <strong>Jak to funguje:</strong> klikni na <em>Nastartovat motor</em>. Poprvé se
-            stáhne jádro (jednorázově, pak z cache). Pak dostaneš živý shell.
+      <main className="app-main">
+        <section className={`col-lesson panel ${mobileTab === 'lekce' ? 'mshow' : 'mhide'}`}>
+          <div className="lesson-toolbar">
+            <button className="btn btn-ghost" onClick={() => setNavOpen(true)}>
+              ☰ Osnova
+            </button>
+            <div className="lesson-nav-btns">
+              <button className="btn btn-ghost" onClick={() => go(prev?.id)} disabled={!prev}>
+                ← Předchozí
+              </button>
+              <button className="btn btn-ghost" onClick={() => go(next?.id)} disabled={!next}>
+                Další →
+              </button>
+            </div>
           </div>
 
-          <details className="tech">
-            <summary>Technické detaily prostředí</summary>
-            <ul>
-              <li>Jádro: unkernel (reálný Linux ve WASM), distro Alpine 3.24 (aarch64).</li>
-              <li>Vyžaduje JSPI — Chrome/Edge 137+, Firefox 153+, Safari 27+/iOS 27.</li>
-              <li>Síť vypnutá. Cvičné cíle běží na loopbacku uvnitř virtuálu.</li>
-            </ul>
-          </details>
-        </section>
+          {lesson ? <LessonView lesson={lesson} /> : <p>Lekce nenalezena.</p>}
 
-        {/* pravý sloupec — garáž s terminálem */}
-        <section className="col-garage">
-          <div className="garage-head">
-            <span className="garage-label">GARÁŽ · terminál</span>
-            {bootState === 'running' && (
-              <button className="btn btn-ghost" onClick={resetGarage} title="Zastaví a restartuje motor">
-                ⟲ Reset garáže
+          <div className="lesson-foot-nav">
+            {prev && (
+              <button className="foot-link" onClick={() => go(prev.id)}>
+                ← {prev.title}
+              </button>
+            )}
+            {next && (
+              <button className="foot-link right" onClick={() => go(next.id)}>
+                {next.title} →
               </button>
             )}
           </div>
-
-          <div className="garage-body panel">
-            {bootState !== 'running' && (
-              <div className="boot-cover">
-                {supportBlocked ? (
-                  <div className="boot-blocked">
-                    <div className="boot-ico">⚠</div>
-                    <h2>Motor tu nenastartuje</h2>
-                    <p>Tenhle prohlížeč nepodporuje potřebnou technologii (JSPI).</p>
-                    <ul className="problems">
-                      {support!.problems.map((p, i) => (
-                        <li key={i}>{p}</li>
-                      ))}
-                    </ul>
-                    <p className="muted">
-                      Lekce si můžeš číst i tak — jen bez živého terminálu. Zkus Chrome 137+ na
-                      Androidu nebo desktopu.
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <button
-                      className="btn btn-primary btn-start"
-                      onClick={startEngine}
-                      disabled={bootState === 'booting' || support === null}
-                    >
-                      {bootState === 'booting' ? 'Startuju motor…' : '▸ Nastartovat motor'}
-                    </button>
-                    <p className="boot-hint">
-                      {support === null
-                        ? 'Kontroluju prohlížeč…'
-                        : bootState === 'booting'
-                          ? 'Stahuju jádro a bootuju Linux…'
-                          : 'Poprvé ~8–10 MB, pak z cache. Boot do pár set milisekund.'}
-                    </p>
-                    {bootState === 'error' && (
-                      <p className="boot-err">Chyba startu: {bootError}</p>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-
-            {bootState === 'running' && vm && (
-              <TerminalView
-                vm={vm}
-                onReady={(api) => {
-                  termApi.current = api
-                }}
-              />
-            )}
-          </div>
         </section>
+
+        <div className={`col-garage-wrap ${mobileTab === 'terminal' ? 'mshow' : 'mhide'}`}>
+          <Garage />
+        </div>
       </main>
+
+      {navOpen && (
+        <>
+          <div className="nav-backdrop" onClick={() => setNavOpen(false)} />
+          <LessonNav activeId={activeId} onSelect={go} onClose={() => setNavOpen(false)} />
+        </>
+      )}
 
       <footer className="app-footer">
         <div className="deco-rule" />
-        <p className="disclaimer">
-          Zkoušej jen na vlastních systémech nebo s písemným souhlasem.
-        </p>
+        <p className="disclaimer">Zkoušej jen na vlastních systémech nebo s písemným souhlasem.</p>
         <p className="disclaimer muted">
           Neoficiální projekt, bez vazby na OffSec, Kali Linux ani tvůrce her.
         </p>
