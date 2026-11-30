@@ -289,3 +289,32 @@
   .col-lesson.mshow { display: block; }
   .col-garage-wrap { min-height: 70vh; }
 }
+
+/* ===================== header right + map view ===================== */
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.app-main-map { flex: 1; min-height: 0; }
+@media (max-width: 860px) {
+  .header-right { width: 100%; justify-content: space-between; }
+}
+
+/* ===================== settings menu ===================== */
+.settings { position: relative; }
+.settings-backdrop { position: fixed; inset: 0; z-index: 30; }
+.settings-pop {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  z-index: 31; min-width: 240px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5); padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.settings-row { padding: 8px 10px; }
+.settings-stat { color: var(--muted); font-size: 0.82rem; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.settings-item {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent; border: none; color: var(--text);
+  padding: 9px 10px; border-radius: var(--r-sm); cursor: pointer; text-align: left; font-size: 0.9rem; width: 100%;
+}
+.settings-item:hover { background: var(--panel-2); }
+.settings-check { cursor: pointer; }
+.settings-danger { color: var(--term-error); }
+.settings-msg { color: var(--term-string); font-size: 0.8rem; padding: 6px 10px; }
