@@ -56,7 +56,7 @@ export default function Roadmap({
   const carLevelId = lessons[carIdx]?.level
   const district = levels.find((l) => l.id === carLevelId)?.district ?? levels[0].district
   const lockedAhead = levels.filter((l) => !isLevelUnlocked(l.id, progress)).map((l) => l.name)
-  const aheadText = `↑ ${[...lockedAhead, 'Pravá ruka', 'Kápo', 'HERO'].join(' · ')} — brzy`
+  const aheadText = lockedAhead.length ? `↑ ${lockedAhead.join(' · ')} — čeká na odemčení` : ''
 
   return (
     <div className="roadmap">
@@ -172,11 +172,13 @@ export default function Roadmap({
         </g>
 
         {/* náznak zamčených čtvrtí před námi */}
-        <g className="locked-districts" opacity="0.4">
-          <text x={W / 2} y={28} textAnchor="middle" className="district-ahead">
-            {aheadText}
-          </text>
-        </g>
+        {aheadText && (
+          <g className="locked-districts" opacity="0.4">
+            <text x={W / 2} y={28} textAnchor="middle" className="district-ahead">
+              {aheadText}
+            </text>
+          </g>
+        )}
       </svg>
 
       <div className="roadmap-legend">

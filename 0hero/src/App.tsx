@@ -8,12 +8,13 @@ import Roadmap from './roadmap/Roadmap'
 import Mechanic from './mechanic/Mechanic'
 import MusicPlayer from './music/MusicPlayer'
 import PasswordTester from './password/PasswordTester'
+import LicencePage from './components/LicencePage'
 import { useMechanic } from './mechanic/MechanicContext'
 import { findLesson, firstLessonId, isLessonLocked, isLevelUnlocked, lessonNeighbors, levels } from './content'
 import { isLessonComplete, useProgress } from './state/progress'
 
 type MobileTab = 'lekce' | 'terminal'
-type View = 'mapa' | 'lekce' | 'heslo'
+type View = 'mapa' | 'lekce' | 'heslo' | 'licence'
 
 export default function App() {
   const [view, setView] = useState<View>('mapa')
@@ -120,6 +121,12 @@ export default function App() {
         </main>
       )}
 
+      {view === 'licence' && (
+        <main className="app-main-map">
+          <LicencePage />
+        </main>
+      )}
+
       {view === 'lekce' && (
         <>
           <div className="mobile-tabs">
@@ -170,6 +177,7 @@ export default function App() {
         <div className="deco-rule" />
         <p className="disclaimer">Zkoušej jen na vlastních systémech nebo s písemným souhlasem.</p>
         <p className="disclaimer muted">Neoficiální projekt, bez vazby na OffSec, Kali Linux ani tvůrce her.</p>
+        <button className="footer-link" onClick={() => setView('licence')}>Licence a kredity</button>
       </footer>
     </div>
   )
