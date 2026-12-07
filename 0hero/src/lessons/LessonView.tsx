@@ -4,23 +4,37 @@ import { getSchema } from '../schemas/registry'
 import { Paragraphs, renderInline } from './inline'
 import Exercise from './Exercise'
 import Quiz from './Quiz'
-import { isLessonComplete, progressStore, useProgress } from '../state/progress'
+import { isLessonComplete, progressStore, useProgress, type ProgressState } from '../state/progress'
+import { levels } from '../content'
+import { useMechanic } from '../mechanic/MechanicContext'
 import './lesson.css'
+
+function moduleComplete(p: ProgressState, moduleId: string): boolean {
+  for (const lvl of levels) {
+    const m = lvl.modules.find((mm) => mm.id === moduleId)
+    if (m) return m.lessons.every((l) => isLessonComplete(p, l))
+  }
+  return false
+}
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
   const progress = useProgress()
+  const { say } = useMechanic()
   const lp = progress.lessons[lesson.id]
 
   useEffect(() => {
     progressStore.markVisited(lesson.id)
   }, [lesson.id])
 
-  // po splnění obou částí označ lekci za hotovou
+  // po splnění obou částí označ lekci za hotovou (a pochval modul, když je celý)
   useEffect(() => {
     if (isLessonComplete(progress, lesson) && !lp?.completedAt) {
       progressStore.markCompleted(lesson.id)
+      if (moduleComplete(progress, lesson.moduleId)) {
+        setTimeout(() => say('modul_hotovo'), 1200)
+      }
     }
-  }, [progress, lesson, lp?.completedAt])
+  }, [progress, lesson, lp?.completedAt, say])
 
   const schema = getSchema(lesson.schema)
 

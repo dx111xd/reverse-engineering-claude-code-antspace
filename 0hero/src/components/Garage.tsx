@@ -1,10 +1,21 @@
+import { useEffect, useRef } from 'react'
 import TerminalView from '../terminal/TerminalView'
 import { useGarage } from '../garage/GarageContext'
+import { useMechanic } from '../mechanic/MechanicContext'
 
 /** Pravý sloupec: garáž s terminálem. Jádro bootuje jen jednou a zůstává. */
 export default function Garage() {
   const { support, bootState, bootError, vm, start, reset, registerTerminal } = useGarage()
+  const { say } = useMechanic()
+  const bootedSaid = useRef(false)
   const blocked = support && !support.ok
+
+  useEffect(() => {
+    if (bootState === 'running' && !bootedSaid.current) {
+      bootedSaid.current = true
+      say('boot')
+    }
+  }, [bootState, say])
 
   return (
     <section className="col-garage">

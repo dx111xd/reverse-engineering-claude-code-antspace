@@ -1,15 +1,19 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Logo from './components/Logo'
 import Garage from './components/Garage'
 import LessonNav from './components/LessonNav'
 import SettingsMenu from './components/SettingsMenu'
 import LessonView from './lessons/LessonView'
 import Roadmap from './roadmap/Roadmap'
+import Mechanic from './mechanic/Mechanic'
+import MusicPlayer from './music/MusicPlayer'
+import PasswordTester from './password/PasswordTester'
+import { useMechanic } from './mechanic/MechanicContext'
 import { findLesson, firstLessonId, lessonNeighbors, levels } from './content'
 import { isLessonComplete, useProgress } from './state/progress'
 
 type MobileTab = 'lekce' | 'terminal'
-type View = 'mapa' | 'lekce'
+type View = 'mapa' | 'lekce' | 'heslo'
 
 export default function App() {
   const [view, setView] = useState<View>('mapa')
@@ -17,6 +21,15 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false)
   const [mobileTab, setMobileTab] = useState<MobileTab>('lekce')
   const progress = useProgress()
+  const { say } = useMechanic()
+  const greeted = useRef(false)
+
+  useEffect(() => {
+    if (greeted.current) return
+    greeted.current = true
+    const t = setTimeout(() => say('privitani'), 900)
+    return () => clearTimeout(t)
+  }, [say])
 
   const lesson = useMemo(() => findLesson(activeId), [activeId])
   const { prev, next } = useMemo(() => lessonNeighbors(activeId), [activeId])
@@ -48,6 +61,9 @@ export default function App() {
             <button className={view === 'lekce' ? 'active' : ''} onClick={() => setView('lekce')}>
               📖 Lekce
             </button>
+            <button className={view === 'heslo' ? 'active' : ''} onClick={() => setView('heslo')}>
+              🔒 Heslo
+            </button>
           </div>
           <nav className="level-pills" aria-label="Úrovně">
             <span className="pill pill-active">
@@ -62,11 +78,19 @@ export default function App() {
 
       <div className="deco-rule" />
 
-      {view === 'mapa' ? (
+      {view === 'mapa' && (
         <main className="app-main-map">
           <Roadmap activeId={activeId} onSelect={go} />
         </main>
-      ) : (
+      )}
+
+      {view === 'heslo' && (
+        <main className="app-main-map">
+          <PasswordTester />
+        </main>
+      )}
+
+      {view === 'lekce' && (
         <>
           <div className="mobile-tabs">
             <button className={`mtab ${mobileTab === 'lekce' ? 'active' : ''}`} onClick={() => setMobileTab('lekce')}>
@@ -108,6 +132,9 @@ export default function App() {
           <LessonNav activeId={activeId} onSelect={go} onClose={() => setNavOpen(false)} />
         </>
       )}
+
+      <Mechanic />
+      <MusicPlayer />
 
       <footer className="app-footer">
         <div className="deco-rule" />

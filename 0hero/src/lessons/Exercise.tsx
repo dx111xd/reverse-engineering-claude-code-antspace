@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise as ExerciseT } from '../content/types'
 import { useGarage } from '../garage/GarageContext'
+import { useMechanic } from '../mechanic/MechanicContext'
 import { Paragraphs } from './inline'
 import CommandLine from './CommandLine'
 
@@ -16,6 +17,7 @@ export default function Exercise({
   onDone: (id: string) => void
 }) {
   const { bootState, start, reset, runCheck } = useGarage()
+  const { say } = useMechanic()
   const [status, setStatus] = useState<Status>(done ? 'pass' : 'idle')
   const [message, setMessage] = useState<string>('')
   const [hintLevel, setHintLevel] = useState(0)
@@ -42,6 +44,7 @@ export default function Exercise({
       setStatus('pass')
       setMessage(exercise.successMessage)
       onDone(exercise.id)
+      say('spravne')
     } else {
       setStatus('fail')
       setMessage(
@@ -49,6 +52,7 @@ export default function Exercise({
           ? 'Motor neběží nebo kontrola selhala. Nastartuj motor a zkus to znovu.'
           : 'Ještě ne. Mrkni na nápovědu a zkontroluj příkaz.',
       )
+      say('chyba')
     }
   }
 
@@ -81,7 +85,10 @@ export default function Exercise({
         {hintLevel < exercise.hints.length && (
           <button
             className="btn btn-ghost"
-            onClick={() => setHintLevel((h) => h + 1)}
+            onClick={() => {
+              setHintLevel((h) => h + 1)
+              say('napoveda')
+            }}
           >
             ? Nápověda{exercise.hints.length > 1 ? ` (${hintLevel + 1}/${exercise.hints.length})` : ''}
           </button>

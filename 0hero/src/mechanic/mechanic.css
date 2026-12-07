@@ -1,0 +1,124 @@
+.mechanic {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  max-width: min(360px, 82vw);
+}
+.mechanic > * { pointer-events: auto; }
+
+/* ---- postava ---- */
+.mechanic-sprite {
+  position: relative;
+  width: 96px;
+  animation: pace 9s ease-in-out infinite alternate;
+}
+.sprite-inner {
+  width: 100%;
+  animation: bob 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+.franta { width: 100%; height: auto; display: block; }
+
+.mechanic-collapse {
+  position: absolute;
+  top: -4px;
+  left: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.mechanic-sprite:hover .mechanic-collapse { opacity: 1; }
+
+/* ---- bublina ---- */
+.mechanic-bubble {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--brass-dim);
+  border-radius: 14px;
+  padding: 10px 30px 11px 14px;
+  max-width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: pop 0.25s ease;
+}
+.bubble-name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+}
+.bubble-text { margin: 2px 0 0; font-size: 0.92rem; line-height: 1.4; color: var(--text); }
+.bubble-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+.bubble-x:hover { color: var(--text); }
+.bubble-tail {
+  position: absolute;
+  bottom: -8px;
+  right: 34px;
+  width: 16px;
+  height: 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--brass-dim);
+  border-bottom: 1px solid var(--brass-dim);
+  transform: rotate(45deg);
+}
+
+/* ---- sbalený tab ---- */
+.mechanic-tab {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 35;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--brass-dim);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.mechanic-tab-ico { width: 40px; height: 40px; }
+
+/* ---- nálady: drobné pohyby ---- */
+.mood-laugh .sprite-inner { animation: laughShake 0.4s ease-in-out infinite; }
+.mood-facepalm .sprite-inner, .mood-error .sprite-inner { animation: none; }
+.mood-sleepy .mechanic-sprite { animation: none; }
+.mood-think .sprite-inner { animation: bob 4.5s ease-in-out infinite; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pace { 0% { transform: translateX(0); } 100% { transform: translateX(-14px); } }
+@keyframes laughShake { 0%, 100% { transform: translate(0, 0) rotate(-1deg); } 50% { transform: translate(0, -2px) rotate(1deg); } }
+@keyframes pop { from { transform: scale(0.9) translateY(6px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+@media (max-width: 860px) {
+  .mechanic-sprite { width: 74px; }
+  .mechanic-bubble { max-width: 220px; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mechanic-sprite, .sprite-inner, .mechanic-bubble { animation: none !important; }
+}
