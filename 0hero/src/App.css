@@ -318,3 +318,9 @@
 .settings-check { cursor: pointer; }
 .settings-danger { color: var(--term-error); }
 .settings-msg { color: var(--term-string); font-size: 0.8rem; padding: 6px 10px; }
+
+/* ===================== nav zámky úrovní ===================== */
+.nav-level-locked { opacity: 0.6; }
+.lock-ico { font-size: 0.8em; }
+.nav-locked-note { color: var(--muted); font-size: 0.78rem; padding: 2px 6px 6px; font-style: italic; }
+.nav-lesson:disabled { cursor: not-allowed; }

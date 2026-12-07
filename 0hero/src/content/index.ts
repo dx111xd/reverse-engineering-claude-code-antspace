@@ -1,7 +1,12 @@
-import type { Level, Lesson } from './types'
+import type { Level, LevelId, Lesson } from './types'
+import { isLessonComplete, type ProgressState } from '../state/progress'
 import { module1 } from './level0/module1'
 import { module2 } from './level0/module2'
 import { module3 } from './level0/module3'
+import { l1module1 } from './level1/module1'
+import { l1module2 } from './level1/module2'
+import { l1module3 } from './level1/module3'
+import { l1module4 } from './level1/module4'
 
 /* =========================================================================
    Sestavení úrovní. Přidání lekce/modulu = úprava dat, ne jádra.
@@ -15,7 +20,36 @@ export const levels: Level[] = [
     district: 'Přístavní čtvrť',
     modules: [module1, module2, module3],
   },
+  {
+    id: 1,
+    name: 'Řidič',
+    tag: 'střední',
+    district: 'Dělnická čtvrť',
+    modules: [l1module1, l1module2, l1module3, l1module4],
+  },
 ]
+
+/** Je úroveň odemčená? (0 vždy; další když je předchozí celá hotová.) */
+export function isLevelUnlocked(levelId: LevelId, progress: ProgressState): boolean {
+  const i = levels.findIndex((l) => l.id === levelId)
+  if (i <= 0) return true
+  const prev = levels[i - 1]
+  return prev.modules.every((m) => m.lessons.every((l) => isLessonComplete(progress, l)))
+}
+
+/** Lekce z odemčených úrovní (pro mapu). */
+export function unlockedLessons(progress: ProgressState): Lesson[] {
+  const out: Lesson[] = []
+  for (const lvl of levels) {
+    if (!isLevelUnlocked(lvl.id, progress)) break
+    for (const m of lvl.modules) out.push(...m.lessons)
+  }
+  return out
+}
+
+export function isLessonLocked(lesson: Lesson, progress: ProgressState): boolean {
+  return !isLevelUnlocked(lesson.level, progress)
+}
 
 /** Plochý seznam všech lekcí v pořadí. */
 export function allLessons(): Lesson[] {

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { Lesson } from '../content/types'
-import { levels } from '../content'
+import { isLevelUnlocked, levels, unlockedLessons } from '../content'
 import { isLessonComplete, useProgress } from '../state/progress'
 import { layoutStops, smoothPath, type Pt } from './geometry'
 import './roadmap.css'
@@ -26,7 +26,7 @@ export default function Roadmap({
   onSelect: (id: string) => void
 }) {
   const progress = useProgress()
-  const lessons: Lesson[] = useMemo(() => levels.flatMap((l) => l.modules.flatMap((m) => m.lessons)), [])
+  const lessons: Lesson[] = useMemo(() => unlockedLessons(progress), [progress])
   const stops = useMemo(() => layoutStops(lessons.length, W, H, 4), [lessons.length])
   const fullPath = useMemo(() => smoothPath(stops), [stops])
   const cum = useMemo(() => cumulative(stops), [stops])
@@ -51,7 +51,10 @@ export default function Roadmap({
     return s
   }, [])
 
-  const district = levels[0].district
+  const carLevelId = lessons[carIdx]?.level
+  const district = levels.find((l) => l.id === carLevelId)?.district ?? levels[0].district
+  const lockedAhead = levels.filter((l) => !isLevelUnlocked(l.id, progress)).map((l) => l.name)
+  const aheadText = `↑ ${[...lockedAhead, 'Pravá ruka', 'Kápo', 'HERO'].join(' · ')} — brzy`
 
   return (
     <div className="roadmap">
@@ -169,7 +172,7 @@ export default function Roadmap({
         {/* náznak zamčených čtvrtí před námi */}
         <g className="locked-districts" opacity="0.4">
           <text x={W / 2} y={28} textAnchor="middle" className="district-ahead">
-            ↑ Řidič · Pravá ruka · Kápo · HERO — brzy
+            {aheadText}
           </text>
         </g>
       </svg>

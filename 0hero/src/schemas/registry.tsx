@@ -48,6 +48,60 @@ const SCHEMAS: Record<string, { nodes: FlowNode[]; caption: string }> = {
       { role: 'VÝSLEDEK', title: 'Čistý start', sub: 'připraveno', kind: 'result' },
     ],
   },
+  'fs-cesty': {
+    caption: 'Strom adresářů: od kořene dolů. Zkratky ~ (domov), . (tady), .. (výš).',
+    nodes: [
+      { role: 'KOŘEN', title: '/', sub: 'začátek všeho', kind: 'neutral' },
+      { role: 'VĚTEV', title: '/home', sub: 'domovy', kind: 'tool' },
+      { role: 'TVŮJ', title: '~ = /home/user', sub: 'tvoje věci', kind: 'actor' },
+      { role: 'POHYB', title: 'cd / ls / pwd', sub: 'orientace', kind: 'result' },
+    ],
+  },
+  'fs-prava': {
+    caption: 'Práva rwx pro vlastníka, skupinu a ostatní. Čísla: r=4, w=2, x=1.',
+    nodes: [
+      { role: 'KDO', title: 'u / g / o', sub: 'vlastník/skup./ostatní', kind: 'actor' },
+      { role: 'CO', title: 'r w x', sub: 'čti/piš/spusť', kind: 'tool' },
+      { role: 'NÁSTROJ', title: 'chmod', sub: 'mění práva', kind: 'neutral' },
+      { role: 'CÍL', title: 'nejmíň práv', sub: 'bezpečí', kind: 'result' },
+    ],
+  },
+  'uzivatele': {
+    caption: 'Účty v /etc/passwd, hesla (hashe) v /etc/shadow. Root = uid 0.',
+    nodes: [
+      { role: 'ÚČTY', title: '/etc/passwd', sub: 'kdo existuje', kind: 'neutral' },
+      { role: 'TY', title: 'id / whoami', sub: 'kdo jsem', kind: 'actor' },
+      { role: 'MOC', title: 'sudo', sub: 'půjčení práv', kind: 'tool' },
+      { role: 'POZOR', title: 'root = uid 0', sub: 'všemocný', kind: 'target' },
+    ],
+  },
+  'procesy': {
+    caption: 'Běžící program = proces s číslem PID. Pozadí přes &, ukončení přes kill.',
+    nodes: [
+      { role: 'BĚŽÍ', title: 'proces (PID)', sub: 'ps / top', kind: 'neutral' },
+      { role: 'POZADÍ', title: '& a $!', sub: 'nech běžet', kind: 'tool' },
+      { role: 'ŘÍDÍŠ', title: 'kill', sub: 'signály', kind: 'actor' },
+      { role: 'CÍL', title: 'běží jako root?', sub: 'zajímavé', kind: 'target' },
+    ],
+  },
+  'bash-skript': {
+    caption: 'Skript = soubor příkazů. Shebang → spustitelný → cyklus nad seznamem.',
+    nodes: [
+      { role: 'SOUBOR', title: '#!/bin/sh', sub: 'shebang', kind: 'neutral' },
+      { role: 'SPUSTIT', title: 'chmod +x', sub: './skript.sh', kind: 'tool' },
+      { role: 'LOGIKA', title: 'if / for / while', sub: 'rozhoduj, opakuj', kind: 'actor' },
+      { role: 'VÝSLEDEK', title: 'automatizace', sub: 'i útoky', kind: 'result' },
+    ],
+  },
+  'site-loopback': {
+    caption: 'IP (dům) + port (dveře). Služba poslouchá, klient se připojí — vše na 127.0.0.1.',
+    nodes: [
+      { role: 'ADRESA', title: '127.0.0.1', sub: 'tady u mě', kind: 'neutral' },
+      { role: 'DVEŘE', title: 'port', sub: '1–65535', kind: 'tool' },
+      { role: 'SLUŽBA', title: 'nc -l', sub: 'poslouchá', kind: 'target' },
+      { role: 'KLIENT', title: 'nc / curl', sub: 'připojí se', kind: 'actor' },
+    ],
+  },
   'tool-categories': {
     caption: 'Nástroje se dají poskládat podle fáze testu — od rozhlédnutí po úklid.',
     nodes: [

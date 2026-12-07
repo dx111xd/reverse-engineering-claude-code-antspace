@@ -9,7 +9,7 @@ import Mechanic from './mechanic/Mechanic'
 import MusicPlayer from './music/MusicPlayer'
 import PasswordTester from './password/PasswordTester'
 import { useMechanic } from './mechanic/MechanicContext'
-import { findLesson, firstLessonId, lessonNeighbors, levels } from './content'
+import { findLesson, firstLessonId, isLessonLocked, isLevelUnlocked, lessonNeighbors, levels } from './content'
 import { isLessonComplete, useProgress } from './state/progress'
 
 type MobileTab = 'lekce' | 'terminal'
@@ -38,8 +38,24 @@ export default function App() {
   const l0Lessons = level0.modules.flatMap((m) => m.lessons)
   const l0Done = l0Lessons.filter((l) => isLessonComplete(progress, l)).length
 
+  const level1 = levels[1]
+  const l1Lessons = level1 ? level1.modules.flatMap((m) => m.lessons) : []
+  const l1Done = l1Lessons.filter((l) => isLessonComplete(progress, l)).length
+  const l1Unlocked = isLevelUnlocked(1, progress)
+
+  // pochvala při odemčení nové úrovně
+  const prevL1Unlocked = useRef(l1Unlocked)
+  useEffect(() => {
+    if (l1Unlocked && !prevL1Unlocked.current) {
+      prevL1Unlocked.current = true
+      setTimeout(() => say('nova_uroven'), 600)
+    }
+  }, [l1Unlocked, say])
+
   function go(id?: string) {
     if (!id) return
+    const l = findLesson(id)
+    if (l && isLessonLocked(l, progress)) return
     setActiveId(id)
     setView('lekce')
     setMobileTab('lekce')
@@ -69,7 +85,10 @@ export default function App() {
             <span className="pill pill-active">
               0 · Poslíček <span className="pill-count">{l0Done}/{l0Lessons.length}</span>
             </span>
-            <span className="pill pill-locked">1 · Řidič</span>
+            <span className={`pill ${l1Unlocked ? 'pill-active' : 'pill-locked'}`}>
+              1 · Řidič {l1Unlocked && <span className="pill-count">{l1Done}/{l1Lessons.length}</span>}
+            </span>
+            <span className="pill pill-locked">2 · Pravá ruka</span>
             <span className="pill pill-hero">HERO</span>
           </nav>
           <SettingsMenu />

@@ -1,7 +1,7 @@
-import { levels } from '../content'
+import { isLevelUnlocked, levels } from '../content'
 import { isLessonComplete, useProgress } from '../state/progress'
 
-/** Osnova: úrovně → moduly → lekce, se stavem splnění. */
+/** Osnova: úrovně → moduly → lekce, se stavem splnění a zámky. */
 export default function LessonNav({
   activeId,
   onSelect,
@@ -20,49 +20,53 @@ export default function LessonNav({
         <button className="btn-chip" onClick={onClose} aria-label="Zavřít">✕</button>
       </div>
       <div className="nav-scroll">
-        {levels.map((lvl) => (
-          <div key={String(lvl.id)} className="nav-level">
-            <div className="nav-level-head">
-              <span className="nav-level-name">
-                {typeof lvl.id === 'number' ? `${lvl.id} · ` : ''}
-                {lvl.name}
-              </span>
-              <span className="nav-level-tag">{lvl.district}</span>
-            </div>
-            {lvl.modules.map((m) => (
-              <div key={m.id} className="nav-module">
-                <div className="nav-module-title">{m.title}</div>
-                <ul className="nav-lessons">
-                  {m.lessons.map((lesson) => {
-                    const complete = isLessonComplete(progress, lesson)
-                    const visited = !!progress.lessons[lesson.id]?.visited
-                    return (
-                      <li key={lesson.id}>
-                        <button
-                          className={`nav-lesson ${lesson.id === activeId ? 'active' : ''}`}
-                          onClick={() => {
-                            onSelect(lesson.id)
-                            onClose()
-                          }}
-                        >
-                          <span className={`nav-dot ${complete ? 'done' : visited ? 'seen' : ''}`}>
-                            {complete ? '✓' : '○'}
-                          </span>
-                          <span className="nav-lesson-title">{lesson.title}</span>
-                          <span className="nav-lesson-min">{lesson.minutes}′</span>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
+        {levels.map((lvl) => {
+          const unlocked = isLevelUnlocked(lvl.id, progress)
+          return (
+            <div key={String(lvl.id)} className={`nav-level ${unlocked ? '' : 'nav-level-locked'}`}>
+              <div className="nav-level-head">
+                <span className="nav-level-name">
+                  {typeof lvl.id === 'number' ? `${lvl.id} · ` : ''}
+                  {lvl.name} {!unlocked && <span className="lock-ico">🔒</span>}
+                </span>
+                <span className="nav-level-tag">{lvl.district}</span>
               </div>
-            ))}
-          </div>
-        ))}
+              {!unlocked && <div className="nav-locked-note">Dokonči předchozí úroveň a tahle se odemkne.</div>}
+              {lvl.modules.map((m) => (
+                <div key={m.id} className="nav-module">
+                  <div className="nav-module-title">{m.title}</div>
+                  <ul className="nav-lessons">
+                    {m.lessons.map((lesson) => {
+                      const complete = isLessonComplete(progress, lesson)
+                      const visited = !!progress.lessons[lesson.id]?.visited
+                      return (
+                        <li key={lesson.id}>
+                          <button
+                            className={`nav-lesson ${lesson.id === activeId ? 'active' : ''}`}
+                            onClick={() => {
+                              if (!unlocked) return
+                              onSelect(lesson.id)
+                              onClose()
+                            }}
+                            disabled={!unlocked}
+                          >
+                            <span className={`nav-dot ${complete ? 'done' : visited ? 'seen' : ''}`}>
+                              {complete ? '✓' : unlocked ? '○' : '·'}
+                            </span>
+                            <span className="nav-lesson-title">{lesson.title}</span>
+                            <span className="nav-lesson-min">{lesson.minutes}′</span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )
+        })}
 
-        {/* zamčené úrovně — náznak (plně v Fázi 6) */}
         <div className="nav-locked">
-          <div className="nav-locked-item">1 · Řidič <span>· brzy</span></div>
           <div className="nav-locked-item">2 · Pravá ruka <span>· brzy</span></div>
           <div className="nav-locked-item">3 · Kápo <span>· brzy</span></div>
           <div className="nav-locked-item">HERO · závěrečná zakázka <span>· brzy</span></div>
