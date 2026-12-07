@@ -7,6 +7,11 @@ import { l1module1 } from './level1/module1'
 import { l1module2 } from './level1/module2'
 import { l1module3 } from './level1/module3'
 import { l1module4 } from './level1/module4'
+import { l2module1 } from './level2/module1'
+import { l2module2 } from './level2/module2'
+import { l2module3 } from './level2/module3'
+import { l2module4 } from './level2/module4'
+import { l2module5 } from './level2/module5'
 
 /* =========================================================================
    Sestavení úrovní. Přidání lekce/modulu = úprava dat, ne jádra.
@@ -26,6 +31,13 @@ export const levels: Level[] = [
     tag: 'střední',
     district: 'Dělnická čtvrť',
     modules: [l1module1, l1module2, l1module3, l1module4],
+  },
+  {
+    id: 2,
+    name: 'Pravá ruka',
+    tag: 'pokročilí',
+    district: 'Doková čtvrť',
+    modules: [l2module1, l2module2, l2module3, l2module4, l2module5],
   },
 ]
 

@@ -48,6 +48,69 @@ const SCHEMAS: Record<string, { nodes: FlowNode[]; caption: string }> = {
       { role: 'VÝSLEDEK', title: 'Čistý start', sub: 'připraveno', kind: 'result' },
     ],
   },
+  'recon': {
+    caption: 'Nejdřív sbírej informace — pasivně (neviditelně) i aktivně (ptáš se cíle).',
+    nodes: [
+      { role: 'PASIVNĚ', title: 'Veřejné info', sub: 'DNS, web, úniky', kind: 'neutral' },
+      { role: 'AKTIVNĚ', title: 'Ptáš se cíle', sub: 'skenuješ, ťukáš', kind: 'tool' },
+      { role: 'SBÍRÁŠ', title: 'Adresy, verze', sub: 'uživatelé, služby', kind: 'actor' },
+      { role: 'VÝSLEDEK', title: 'Mapa cíle', sub: 'kudy dovnitř', kind: 'result' },
+    ],
+  },
+  'sken': {
+    caption: 'Ťukáš na porty: který odpoví, tam něco poslouchá. nmap to dělá hromadně.',
+    nodes: [
+      { role: 'TY', title: 'Skener', sub: 'nc / nmap', kind: 'actor' },
+      { role: 'ZKOUŠÍŠ', title: 'Porty', sub: '1–65535', kind: 'tool' },
+      { role: 'ODPOVĚĎ', title: 'Otevřený?', sub: 'poslouchá služba', kind: 'target' },
+      { role: 'VÝSLEDEK', title: 'Seznam vstupů', sub: 'co útočit', kind: 'result' },
+    ],
+  },
+  'enum': {
+    caption: 'Služba se připojením často sama představí verzí — a verze prozradí díry.',
+    nodes: [
+      { role: 'PORT', title: 'Otevřený', sub: 'něco tam je', kind: 'neutral' },
+      { role: 'PŘIPOJÍŠ', title: 'nc / curl', sub: 'přečteš banner', kind: 'actor' },
+      { role: 'DOSTANEŠ', title: 'Název + verze', sub: 'SluzbaX 1.3.7', kind: 'target' },
+      { role: 'VÝSLEDEK', title: 'Známé díry', sub: 'té verze', kind: 'result' },
+    ],
+  },
+  'hashe': {
+    caption: 'Heslo → jednosměrný hash (+ sůl). Útok = hádej heslo, zahashuj, porovnej.',
+    nodes: [
+      { role: 'HESLO', title: 'heslo123', sub: 'co chceš zjistit', kind: 'target' },
+      { role: 'SŮL', title: '+ salt', sub: 'náhodný přívažek', kind: 'tool' },
+      { role: 'HASH', title: '$6$…', sub: 'co je uložené', kind: 'neutral' },
+      { role: 'ÚTOK', title: 'hádej a porovnej', sub: 'zpět to nejde', kind: 'actor' },
+    ],
+  },
+  'online-utok': {
+    caption: 'Zkoušíš dvojice proti živé službě. Brzdí tě síť a obrana serveru.',
+    nodes: [
+      { role: 'SEZNAM', title: 'combo.txt', sub: 'uživatel:heslo', kind: 'tool' },
+      { role: 'NÁSTROJ', title: 'Medusa/Patator', sub: 'tady: nc smyčka', kind: 'actor' },
+      { role: 'CÍL', title: 'živá služba', sub: '127.0.0.1:2222', kind: 'target' },
+      { role: 'LIMIT', title: 'síť + obrana', sub: 'rate limit, 2FA', kind: 'result' },
+    ],
+  },
+  'offline-utok': {
+    caption: 'Máš hashe u sebe — žádná služba nebrzdí. Limit je jen výpočetní výkon.',
+    nodes: [
+      { role: 'MÁŠ', title: 'hashe', sub: 'únik / shadow', kind: 'target' },
+      { role: 'NÁSTROJ', title: 'John', sub: 'tady: mkpasswd smyčka', kind: 'actor' },
+      { role: 'ZKOUŠÍŠ', title: 'wordlist', sub: 'miliardy/s na GPU', kind: 'tool' },
+      { role: 'LIMIT', title: 'jen výkon', sub: 'rychlé = bleskové', kind: 'result' },
+    ],
+  },
+  'mitm': {
+    caption: 'Útočník se vklíní mezi dvě strany — oběma se tváří jako ten druhý.',
+    nodes: [
+      { role: 'TY', title: 'Klient', sub: 'myslíš: mluvím s webem', kind: 'actor' },
+      { role: 'UPROSTŘED', title: 'Útočník', sub: 'čte i mění', kind: 'target' },
+      { role: 'DRUHÁ', title: 'Server', sub: 'myslí: mluví klient', kind: 'neutral' },
+      { role: 'OBRANA', title: 'HTTPS/TLS', sub: 'ověř certifikát', kind: 'result' },
+    ],
+  },
   'fs-cesty': {
     caption: 'Strom adresářů: od kořene dolů. Zkratky ~ (domov), . (tady), .. (výš).',
     nodes: [
