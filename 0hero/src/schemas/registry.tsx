@@ -48,6 +48,51 @@ const SCHEMAS: Record<string, { nodes: FlowNode[]; caption: string }> = {
       { role: 'VÝSLEDEK', title: 'Čistý start', sub: 'připraveno', kind: 'result' },
     ],
   },
+  'owasp': {
+    caption: 'Web bere vstup od uživatele. Neošetřený vstup = díra (třeba path traversal).',
+    nodes: [
+      { role: 'VSTUP', title: 'Od uživatele', sub: 'jméno souboru', kind: 'actor' },
+      { role: 'CHYBA', title: 'Neošetřeno', sub: '../ projde', kind: 'target' },
+      { role: 'ÚTOK', title: 'Path traversal', sub: 'útěk ze složky', kind: 'tool' },
+      { role: 'ZISK', title: 'Cizí soubory', sub: 'konfigy, hesla', kind: 'result' },
+    ],
+  },
+  'injection': {
+    caption: 'Vstup, který se stane příkazem. Středník oddělí a propašuje tvůj kód.',
+    nodes: [
+      { role: 'SLUŽBA', title: 'ping $vstup', sub: 'slepuje příkaz', kind: 'neutral' },
+      { role: 'VSTUP', title: 'x; cat tajne', sub: 'propašuješ `;`', kind: 'actor' },
+      { role: 'SHELL', title: 'spustí obojí', sub: 'ping i tvůj kód', kind: 'target' },
+      { role: 'ZISK', title: 'Vlajka', sub: 'ovládnutí', kind: 'result' },
+    ],
+  },
+  'privesc': {
+    caption: 'Z běžného účtu nahoru: najdi, co spouští root a kam smíš psát.',
+    nodes: [
+      { role: 'JSI', title: 'běžný účet', sub: 'uvnitř, ale nízko', kind: 'actor' },
+      { role: 'HLEDÁŠ', title: 'SUID / zápis', sub: 'find -perm', kind: 'tool' },
+      { role: 'NAJDEŠ', title: 'skript roota', sub: 'world-writable', kind: 'target' },
+      { role: 'VÝŠ', title: 'root', sub: 'plná kontrola', kind: 'result' },
+    ],
+  },
+  'report': {
+    caption: 'Produkt testu: co, jak vážné, jak zneužít — a hlavně jak opravit.',
+    nodes: [
+      { role: 'NÁLEZ', title: 'Co a kde', sub: 'popis + důkaz', kind: 'neutral' },
+      { role: 'MÍRA', title: 'Závažnost', sub: 'nízká–kritická', kind: 'target' },
+      { role: 'DOPAD', title: 'Co hrozí', sub: 'pro byznys', kind: 'tool' },
+      { role: 'NÁPRAVA', title: 'Jak opravit', sub: 'konkrétně', kind: 'result' },
+    ],
+  },
+  'hero-zakazka': {
+    caption: 'Celý řetězec: průzkum → sken → enumerace → zneužití → report.',
+    nodes: [
+      { role: 'PRŮZKUM', title: 'Sken', sub: 'najdi port', kind: 'neutral' },
+      { role: 'ENUM', title: 'Banner', sub: 'co běží', kind: 'tool' },
+      { role: 'PRŮNIK', title: 'Exploit', sub: 'vlajka', kind: 'target' },
+      { role: 'ZÁVĚR', title: 'Report', sub: 'nález + náprava', kind: 'result' },
+    ],
+  },
   'recon': {
     caption: 'Nejdřív sbírej informace — pasivně (neviditelně) i aktivně (ptáš se cíle).',
     nodes: [

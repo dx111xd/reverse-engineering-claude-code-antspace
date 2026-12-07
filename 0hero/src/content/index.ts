@@ -12,6 +12,11 @@ import { l2module2 } from './level2/module2'
 import { l2module3 } from './level2/module3'
 import { l2module4 } from './level2/module4'
 import { l2module5 } from './level2/module5'
+import { l3module1 } from './level3/module1'
+import { l3module2 } from './level3/module2'
+import { l3module3 } from './level3/module3'
+import { l3module4 } from './level3/module4'
+import { heroModule } from './hero/module1'
 
 /* =========================================================================
    Sestavení úrovní. Přidání lekce/modulu = úprava dat, ne jádra.
@@ -38,6 +43,20 @@ export const levels: Level[] = [
     tag: 'pokročilí',
     district: 'Doková čtvrť',
     modules: [l2module1, l2module2, l2module3, l2module4, l2module5],
+  },
+  {
+    id: 3,
+    name: 'Kápo',
+    tag: 'expert',
+    district: 'Nóbl čtvrť',
+    modules: [l3module1, l3module2, l3module3, l3module4],
+  },
+  {
+    id: 'hero',
+    name: 'HERO',
+    tag: 'finále',
+    district: 'Radnice',
+    modules: [heroModule],
   },
 ]
 

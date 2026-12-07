@@ -65,12 +65,6 @@ export default function LessonNav({
             </div>
           )
         })}
-
-        <div className="nav-locked">
-          <div className="nav-locked-item">2 · Pravá ruka <span>· brzy</span></div>
-          <div className="nav-locked-item">3 · Kápo <span>· brzy</span></div>
-          <div className="nav-locked-item">HERO · závěrečná zakázka <span>· brzy</span></div>
-        </div>
       </div>
     </div>
   )

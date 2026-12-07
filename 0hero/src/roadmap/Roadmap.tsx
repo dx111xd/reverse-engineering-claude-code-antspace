@@ -6,7 +6,7 @@ import { layoutStops, smoothPath, type Pt } from './geometry'
 import './roadmap.css'
 
 const W = 1000
-const H = 640
+const COLS = 4
 
 function cumulative(points: Pt[]): number[] {
   const out = [0]
@@ -27,7 +27,9 @@ export default function Roadmap({
 }) {
   const progress = useProgress()
   const lessons: Lesson[] = useMemo(() => unlockedLessons(progress), [progress])
-  const stops = useMemo(() => layoutStops(lessons.length, W, H, 4), [lessons.length])
+  const rows = Math.max(1, Math.ceil(lessons.length / COLS))
+  const H = Math.max(560, rows * 132 + 140)
+  const stops = useMemo(() => layoutStops(lessons.length, W, H, COLS), [lessons.length, H])
   const fullPath = useMemo(() => smoothPath(stops), [stops])
   const cum = useMemo(() => cumulative(stops), [stops])
   const totalLen = cum[cum.length - 1] || 1

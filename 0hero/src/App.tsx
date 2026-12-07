@@ -48,6 +48,9 @@ export default function App() {
   const l2Done = l2Lessons.filter((l) => isLessonComplete(progress, l)).length
   const l2Unlocked = isLevelUnlocked(2, progress)
 
+  const l3Unlocked = isLevelUnlocked(3, progress)
+  const heroUnlocked = isLevelUnlocked('hero', progress)
+
   // pochvala při odemčení nové úrovně
   const prevL1Unlocked = useRef(l1Unlocked)
   useEffect(() => {
@@ -96,7 +99,8 @@ export default function App() {
             <span className={`pill ${l2Unlocked ? 'pill-active' : 'pill-locked'}`}>
               2 · Pravá ruka {l2Unlocked && <span className="pill-count">{l2Done}/{l2Lessons.length}</span>}
             </span>
-            <span className="pill pill-hero">HERO</span>
+            <span className={`pill ${l3Unlocked ? 'pill-active' : 'pill-locked'}`}>3 · Kápo</span>
+            <span className={`pill pill-hero ${heroUnlocked ? '' : 'pill-locked'}`}>HERO</span>
           </nav>
           <SettingsMenu />
         </div>
