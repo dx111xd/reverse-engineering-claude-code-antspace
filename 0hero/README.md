@@ -35,8 +35,13 @@ npm run preview    # náhled buildu
 npm test           # Playwright e2e testy (vyžadují Chromium 137+ s JSPI)
 ```
 
-Pozn.: Node ≥ 20 pro Vite. Balíček `unkernel` má vlastní nástroje pro Node ≥ 24 (potřeba jen
-při práci s obrazy distribucí, ne pro běžný build appky).
+Testy: `playwright.config.ts` používá ve výchozím stavu pevnou cestu k předinstalovanému
+Chromiu. Pokud máš Chromium (137+, s JSPI) jinde, nastav proměnnou `CHROMIUM_BIN` na cestu
+k němu: `CHROMIUM_BIN=/cesta/k/chrome npm test`.
+
+Pozn. k Node: Vite v tomto projektu vyžaduje **Node 20.19+ nebo 22.12+**. Balíček `unkernel`
+má navíc vlastní nástroje pro **Node ≥ 24** (potřeba jen při práci s obrazy distribucí, ne pro
+běžný build appky).
 
 ## Požadavky prohlížeče
 

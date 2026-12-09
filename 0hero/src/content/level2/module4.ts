@@ -60,7 +60,7 @@ export const l2module4: Module = {
           { cmd: 'cat ~/hash.txt', note: 'Prohlédni $6$sul12345$…' },
         ],
         hints: ['`mkpasswd -m sha512 -S SŮL heslo` spočítá solený SHA-512 hash.', 'Se stejnou solí je výsledek deterministický — proto ho check pozná.'],
-        check: 'grep -q "^\\$6\\$sul12345\\$" "$HOME/hash.txt" 2>/dev/null',
+        check: "grep -q '^\\$6\\$sul12345\\$' \"$HOME/hash.txt\" 2>/dev/null",
         successMessage: 'Máš solený hash. Přesně tohle najdeš v /etc/shadow — a přesně tohle budeš za chvíli lámat.',
       },
       quiz: {

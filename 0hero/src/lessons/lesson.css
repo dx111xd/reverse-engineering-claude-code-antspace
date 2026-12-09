@@ -202,3 +202,5 @@
 .further-list { margin: 8px 0 0; padding-left: 18px; }
 .further-list li { margin: 6px 0; }
 .further-note { color: var(--muted); font-size: 0.9em; }
+
+.quiz-retry { color: var(--term-warn); font-weight: 500; }

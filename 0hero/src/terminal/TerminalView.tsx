@@ -57,10 +57,11 @@ export default function TerminalView({ vm, onReady }: Props) {
 
     // Výstup konzole: vm.output přehraje vše od bootu a pak živě.
     let cancelled = false
+    let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
     let unsubscribe: (() => void) | void
     ;(async () => {
       if (vm.output && typeof vm.output.getReader === 'function') {
-        const reader = vm.output.getReader()
+        reader = vm.output.getReader()
         try {
           while (!cancelled) {
             const { value, done } = await reader.read()
@@ -68,10 +69,10 @@ export default function TerminalView({ vm, onReady }: Props) {
             if (value) term.write(value)
           }
         } catch {
-          /* stream closed */
+          /* stream closed / lock uvolněn */
         } finally {
           try {
-            reader.releaseLock()
+            reader?.releaseLock()
           } catch {
             /* noop */
           }
@@ -103,6 +104,12 @@ export default function TerminalView({ vm, onReady }: Props) {
 
     return () => {
       cancelled = true
+      // uvolni reader, ať po remountu (např. přepnutí mapa↔lekce) jde stream znovu otevřít
+      try {
+        reader?.releaseLock()
+      } catch {
+        /* noop */
+      }
       dataSub.dispose()
       unsubscribe?.()
       window.removeEventListener('resize', onWinResize)

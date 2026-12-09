@@ -15,13 +15,14 @@ export default function Quiz({
   const [picked, setPicked] = useState<(number | null)[]>(() => quiz.questions.map(() => null))
 
   function pick(qi: number, ci: number) {
-    if (picked[qi] !== null) return // odpověď je finální
+    const cur = picked[qi]
+    // zamčeno jen když je otázka zodpovězena SPRÁVNĚ; po špatné odpovědi jde zkusit znovu
+    if (cur !== null && quiz.questions[qi].choices[cur].correct) return
     const next = picked.slice()
     next[qi] = ci
     setPicked(next)
-    const allAnswered = next.every((p) => p !== null)
     const allCorrect = next.every((p, i) => p !== null && quiz.questions[i].choices[p].correct)
-    if (allAnswered && allCorrect) onDone()
+    if (allCorrect) onDone()
   }
 
   const answered = picked.filter((p) => p !== null).length
@@ -47,23 +48,24 @@ export default function Quiz({
             <div className="quiz-choices">
               {q.choices.map((c, ci) => {
                 const isSel = sel === ci
-                const revealed = sel !== null
-                const state = !revealed
-                  ? ''
-                  : c.correct
+                const answeredThis = sel !== null
+                const solved = answeredThis && q.choices[sel].correct
+                const state = solved
+                  ? c.correct
                     ? 'correct'
-                    : isSel
-                      ? 'wrong'
-                      : 'dim'
+                    : 'dim'
+                  : answeredThis && isSel
+                    ? 'wrong'
+                    : ''
                 return (
                   <button
                     key={ci}
                     className={`quiz-choice ${state} ${isSel ? 'picked' : ''}`}
                     onClick={() => pick(qi, ci)}
-                    disabled={revealed}
+                    disabled={solved}
                   >
                     <span className="choice-mark">
-                      {revealed ? (c.correct ? '✓' : isSel ? '✕' : '·') : '○'}
+                      {solved ? (c.correct ? '✓' : '·') : answeredThis && isSel ? '✕' : '○'}
                     </span>
                     <span className="choice-text">{renderInline(c.text)}</span>
                   </button>
@@ -73,6 +75,7 @@ export default function Quiz({
             {sel !== null && (
               <div className={`quiz-explain ${q.choices[sel].correct ? 'ok' : 'no'}`}>
                 {renderInline(q.choices[sel].explain)}
+                {!q.choices[sel].correct && <span className="quiz-retry"> — zkus to znovu.</span>}
               </div>
             )}
           </div>

@@ -16,21 +16,24 @@ export default function Exercise({
   done: boolean
   onDone: (id: string) => void
 }) {
-  const { bootState, start, reset, runCheck } = useGarage()
+  const { bootState, vm, start, reset, runCheck } = useGarage()
   const { say } = useMechanic()
   const [status, setStatus] = useState<Status>(done ? 'pass' : 'idle')
   const [message, setMessage] = useState<string>('')
   const [hintLevel, setHintLevel] = useState(0)
-  const setupDone = useRef(false)
+  // sleduj, pro který VM už setup proběhl (reset motoru = nový VM → setup znovu)
+  const setupForVm = useRef<unknown>(null)
 
   const running = bootState === 'running'
 
-  // seed cvičného prostředí (jednou po startu motoru)
+  // seed cvičného prostředí: po startu motoru a znovu po resetu (nový VM)
   useEffect(() => {
-    if (!running || setupDone.current || !exercise.setup) return
-    setupDone.current = true
-    void runCheck(exercise.setup)
-  }, [running, exercise.setup, runCheck])
+    if (!running || !vm || !exercise.setup || setupForVm.current === vm) return
+    const target = vm
+    void runCheck(exercise.setup).then(() => {
+      setupForVm.current = target
+    })
+  }, [running, vm, exercise.setup, runCheck])
 
   async function check() {
     if (!running) {

@@ -78,7 +78,7 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         <Exercise
           exercise={lesson.exercise}
           done={!!lp?.exerciseDone}
-          onDone={(id) => progressStore.markExercise(id)}
+          onDone={() => progressStore.markExercise(lesson.id)}
         />
       )}
 

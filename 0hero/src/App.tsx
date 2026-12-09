@@ -148,7 +148,7 @@ export default function App() {
                 </div>
               </div>
 
-              {lesson ? <LessonView lesson={lesson} /> : <p>Lekce nenalezena.</p>}
+              {lesson ? <LessonView key={lesson.id} lesson={lesson} /> : <p>Lekce nenalezena.</p>}
 
               <div className="lesson-foot-nav">
                 {prev && <button className="foot-link" onClick={() => go(prev.id)}>← {prev.title}</button>}

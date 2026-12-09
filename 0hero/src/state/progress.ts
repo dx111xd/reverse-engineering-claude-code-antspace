@@ -28,12 +28,25 @@ function emptyState(): ProgressState {
   return { version: 1, lessons: {}, settings: {} }
 }
 
+/** Ověří, že načtená/importovaná data mají správný tvar (odmítne poškozený JSON). */
+function isValidState(x: unknown): x is ProgressState {
+  if (!x || typeof x !== 'object') return false
+  const s = x as Record<string, unknown>
+  if (s.version !== 1) return false
+  if (!s.lessons || typeof s.lessons !== 'object' || Array.isArray(s.lessons)) return false
+  for (const v of Object.values(s.lessons as Record<string, unknown>)) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return false
+  }
+  if (s.settings != null && (typeof s.settings !== 'object' || Array.isArray(s.settings))) return false
+  return true
+}
+
 function load(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return emptyState()
-    const parsed = JSON.parse(raw) as ProgressState
-    if (parsed && parsed.version === 1 && parsed.lessons) {
+    const parsed: unknown = JSON.parse(raw)
+    if (isValidState(parsed)) {
       parsed.settings ||= {}
       return parsed
     }
@@ -108,8 +121,8 @@ export const progressStore = {
   },
   importJSON(json: string): boolean {
     try {
-      const parsed = JSON.parse(json) as ProgressState
-      if (parsed.version !== 1 || !parsed.lessons) return false
+      const parsed: unknown = JSON.parse(json)
+      if (!isValidState(parsed)) return false
       update((s) => {
         s.lessons = parsed.lessons
         s.settings = parsed.settings ?? {}

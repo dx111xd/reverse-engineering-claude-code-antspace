@@ -55,3 +55,33 @@ test('jádro nabootuje a cvičení projde auto-kontrolou (reálný Linux)', asyn
   await page.getByRole('button', { name: /Zkontrolovat splnění/ }).first().click()
   await expect(page.locator('.ex-msg.pass')).toBeVisible({ timeout: 15_000 })
 })
+
+test('kvíz: špatná odpověď jde opravit a lekce se dokončí (cvičení + kvíz)', async ({ page }) => {
+  await clearProgress(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: /Lekce/ }).first().click()
+
+  // nabootuj a splň cvičení první lekce
+  await page.getByRole('button', { name: /Nastartovat motor/ }).first().click()
+  await page.waitForFunction(
+    () => !!document.querySelector('.xterm') && /Alpine|⇒|\$/.test(document.body.innerText),
+    undefined,
+    { timeout: 60_000 },
+  )
+  await page.locator('.xterm').click()
+  await page.keyboard.type('echo "ahoj" > ~/ahoj.txt')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(700)
+  await page.getByRole('button', { name: /Zkontrolovat splnění/ }).first().click()
+  await expect(page.locator('.ex-msg.pass')).toBeVisible({ timeout: 15_000 })
+
+  // kvíz Q1: nejdřív špatná odpověď (musí jít opravit), pak správná
+  await page.getByRole('button', { name: /Mít rychlý počítač/ }).click()
+  await expect(page.locator('.quiz-retry').first()).toBeVisible()
+  await page.getByRole('button', { name: /Písemný souhlas majitele/ }).click()
+  // kvíz Q2: správná
+  await page.getByRole('button', { name: /tady u mě/ }).click()
+
+  // lekce je kompletní (cvičení + kvíz) → odznak hotovo
+  await expect(page.locator('.lesson-complete')).toBeVisible({ timeout: 10_000 })
+})
