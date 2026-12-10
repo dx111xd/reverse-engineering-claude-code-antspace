@@ -1,0 +1,87 @@
+.roadmap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: clamp(12px, 2vw, 20px);
+}
+.roadmap-head { margin-bottom: 10px; }
+.roadmap-title {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  margin: 0;
+}
+.roadmap-sub { color: var(--muted); margin: 2px 0 0; font-size: 0.9rem; }
+
+.roadmap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: #0e0c0b;
+}
+
+/* trasa se vykresluje plynule */
+.route-done {
+  transition: stroke-dashoffset 1.1s ease;
+}
+
+/* zastávky */
+.stop { cursor: pointer; }
+.stop-dot { transition: stroke 0.15s, fill 0.15s; }
+.stop:hover .stop-dot { stroke: #f2c879; }
+.stop:focus-visible { outline: none; }
+.stop:focus-visible .stop-dot { stroke: #f2c879; stroke-width: 3; }
+.stop-num {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.stop-label {
+  fill: #cabfae;
+  font-family: var(--font-text);
+  font-size: 13px;
+}
+.stop:hover .stop-label { fill: var(--text); }
+
+/* auto — jemné pohupování */
+.car { animation: idle 3.2s ease-in-out infinite; transform-box: fill-box; }
+@keyframes idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.district-ahead {
+  fill: var(--muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+.roadmap-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.roadmap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid; }
+.lg.done { background: var(--brass); border-color: var(--brass); }
+.lg.cur { background: #1a1614; border-color: var(--brass); }
+.lg.lock { background: #14100e; border-color: #4a3d33; }
+.legend-hint { margin-left: auto; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-done { transition: none; }
+  .car { animation: none; }
+}
+
+/* view toggle v hlavičce */
+.view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.view-toggle button {
+  background: transparent; border: none; color: var(--muted);
+  padding: 0.4em 0.9em; cursor: pointer; font-size: 0.85rem; font-family: var(--font-text);
+}
+.view-toggle button.active { background: var(--panel-2); color: var(--text); }

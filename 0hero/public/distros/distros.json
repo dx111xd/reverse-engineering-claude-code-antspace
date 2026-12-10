@@ -1,0 +1,1 @@
+{ "version": "0.3.0-261129-61519ce", "default": "alpine", "images": [ { "name": "alpine", "file": "/distros/alpine.erofs", "label": "Alpine 3.24 (aarch64)", "sizeMiB": 3.9 } ] }

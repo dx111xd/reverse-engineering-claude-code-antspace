@@ -1,0 +1,340 @@
+/* ============================ layout shell ============================ */
+.app-shell {
+  min-height: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(12px, 2.5vw, 24px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ============================ header ============================ */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand-sub {
+  font-family: var(--font-display);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+/* logo wordmark */
+.logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.logo-z { color: var(--brass); }
+.logo-sq { color: var(--wine); font-size: 0.55em; font-weight: 600; top: -0.5em; }
+.logo-mid { color: var(--text); margin: 0 0.02em; }
+
+/* level pills (§4) */
+.level-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--panel);
+  white-space: nowrap;
+}
+.pill-active { color: var(--text); border-color: var(--brass-dim); }
+.pill-hero {
+  color: #120f0d;
+  background: linear-gradient(180deg, var(--brass), var(--brass-dim));
+  border-color: var(--brass);
+  font-weight: 600;
+}
+.pill-locked { opacity: 0.55; }
+
+/* ============================ main split ============================ */
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.col-lesson { padding: clamp(16px, 2.5vw, 28px); overflow: auto; }
+.col-garage { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+
+/* lesson content */
+.lesson-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  margin: 0 0 0.3em;
+  color: var(--text);
+}
+.lede { font-size: 1.05rem; color: var(--text); }
+.col-lesson p { color: #d8cfc0; }
+.col-lesson code {
+  background: #0f0c0b;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.05em 0.4em;
+  font-size: 0.9em;
+  color: var(--term-path);
+}
+.note {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border-left: 3px solid var(--brass);
+  background: rgba(200, 161, 90, 0.07);
+  font-size: 0.95rem;
+}
+.tech { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
+.tech summary { cursor: pointer; color: var(--brass); }
+.tech ul { margin: 10px 0 0; padding-left: 18px; }
+.tech li { margin: 4px 0; }
+
+/* ============================ garage / terminal ============================ */
+.garage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.garage-label {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.garage-body {
+  flex: 1;
+  min-height: 320px;
+  padding: 10px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 0.35em 0.7em;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--wine); }
+
+/* boot cover */
+.boot-cover {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, var(--term-bg-1) 0%, var(--term-bg-2) 55%, var(--term-bg-3) 100%);
+  border-radius: var(--r-md);
+}
+.btn-start { font-size: 1.1rem; padding: 0.75em 1.6em; letter-spacing: 0.02em; }
+.boot-hint { color: var(--muted); font-size: 0.85rem; max-width: 34ch; margin: 0; }
+.boot-err { color: var(--term-error); font-size: 0.85rem; }
+
+.boot-blocked { max-width: 42ch; }
+.boot-ico { font-size: 2rem; color: var(--term-warn); }
+.boot-blocked h2 { margin: 0.2em 0; font-size: 1.3rem; }
+.problems {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--term-warn);
+  background: #0f0c0b;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+}
+.muted { color: var(--muted); }
+
+/* ============================ footer ============================ */
+.app-footer { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.disclaimer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #b7ab9c;
+  margin: 2px 0 0;
+}
+.app-footer .deco-rule { margin-bottom: 8px; }
+
+/* ============================ responsive (mobile first fallback) ============================ */
+@media (max-width: 860px) {
+  .app-main { grid-template-columns: 1fr; }
+  .col-garage { order: -1; } /* na mobilu garáž nahoře */
+  .garage-body { min-height: 300px; }
+  .level-pills { width: 100%; }
+}
+
+/* ===================== lesson toolbar + nav ===================== */
+.lesson-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.lesson-nav-btns { display: flex; gap: 6px; }
+.lesson-foot-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.foot-link {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  max-width: 48%;
+  text-align: left;
+}
+.foot-link.right { text-align: right; margin-left: auto; }
+.foot-link:hover { border-color: var(--brass-dim); }
+.pill-count { color: var(--brass); font-variant-numeric: tabular-nums; }
+
+/* ===================== garage wrap (sticky na desktopu) ===================== */
+.col-garage-wrap { display: flex; min-height: 0; }
+@media (min-width: 861px) {
+  .col-garage-wrap {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    height: calc(100dvh - 140px);
+  }
+}
+.col-garage { flex: 1; width: 100%; }
+
+/* ===================== osnova drawer ===================== */
+.nav-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+.nav-drawer {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: min(360px, 86vw);
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5);
+}
+.nav-drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.nav-title { font-family: var(--font-display); letter-spacing: 0.1em; font-size: 1.1rem; }
+.nav-scroll { overflow-y: auto; padding: 12px 10px 24px; }
+.nav-level { margin-bottom: 16px; }
+.nav-level-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px 6px; }
+.nav-level-name { font-family: var(--font-display); color: var(--brass); letter-spacing: 0.04em; }
+.nav-level-tag { color: var(--muted); font-size: 0.72rem; }
+.nav-module-title { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 6px 4px; }
+.nav-lessons { list-style: none; margin: 0; padding: 0; }
+.nav-lesson {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: transparent; border: 1px solid transparent; border-radius: var(--r-sm);
+  color: var(--text); padding: 8px 8px; cursor: pointer; text-align: left; font-size: 0.9rem;
+}
+.nav-lesson:hover { background: var(--panel-2); }
+.nav-lesson.active { border-color: var(--brass-dim); background: var(--panel-2); }
+.nav-dot { color: var(--muted); flex-shrink: 0; width: 1em; }
+.nav-dot.done { color: var(--term-string); }
+.nav-dot.seen { color: var(--brass); }
+.nav-lesson-title { flex: 1; }
+.nav-lesson-min { color: var(--muted); font-size: 0.78rem; }
+.nav-locked { margin-top: 10px; padding: 10px 6px; border-top: 1px dashed var(--line); }
+.nav-locked-item { color: var(--muted); opacity: 0.6; padding: 6px; font-size: 0.88rem; }
+.nav-locked-item span { font-size: 0.75rem; }
+
+/* ===================== mobilní záložky ===================== */
+.mobile-tabs { display: none; gap: 6px; }
+.mtab {
+  flex: 1; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--r-md); color: var(--muted); padding: 10px; cursor: pointer; font-size: 0.95rem;
+}
+.mtab.active { color: var(--text); border-color: var(--brass-dim); background: var(--panel-2); }
+
+@media (max-width: 860px) {
+  .mobile-tabs { display: flex; }
+  .app-main { grid-template-columns: 1fr; }
+  .mhide { display: none !important; }
+  .mshow { display: flex; }
+  .col-lesson.mshow { display: block; }
+  .col-garage-wrap { min-height: 70vh; }
+}
+
+/* ===================== header right + map view ===================== */
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.app-main-map { flex: 1; min-height: 0; }
+@media (max-width: 860px) {
+  .header-right { width: 100%; justify-content: space-between; }
+}
+
+/* ===================== settings menu ===================== */
+.settings { position: relative; }
+.settings-backdrop { position: fixed; inset: 0; z-index: 30; }
+.settings-pop {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  z-index: 31; min-width: 240px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5); padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.settings-row { padding: 8px 10px; }
+.settings-stat { color: var(--muted); font-size: 0.82rem; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.settings-item {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent; border: none; color: var(--text);
+  padding: 9px 10px; border-radius: var(--r-sm); cursor: pointer; text-align: left; font-size: 0.9rem; width: 100%;
+}
+.settings-item:hover { background: var(--panel-2); }
+.settings-check { cursor: pointer; }
+.settings-danger { color: var(--term-error); }
+.settings-msg { color: var(--term-string); font-size: 0.8rem; padding: 6px 10px; }
+
+/* ===================== nav zámky úrovní ===================== */
+.nav-level-locked { opacity: 0.6; }
+.lock-ico { font-size: 0.8em; }
+.nav-locked-note { color: var(--muted); font-size: 0.78rem; padding: 2px 6px 6px; font-style: italic; }
+.nav-lesson:disabled { cursor: not-allowed; }
+
+/* ===================== licence page ===================== */
+.licence { padding: clamp(16px, 3vw, 32px); max-width: 760px; margin: 0 auto; }
+.licence-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin: 0 0 0.3em; }
+.licence-lead { color: #d8cfc0; }
+.licence-sec { margin-top: 22px; }
+.licence-sec h2 { font-size: 1.1rem; font-family: var(--font-text); font-weight: 600; color: var(--brass); margin: 0 0 8px; }
+.licence-table { width: 100%; border-collapse: collapse; }
+.licence-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); color: #d8cfc0; font-size: 0.92rem; }
+.licence-table td:last-child { text-align: right; color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; white-space: nowrap; }
+.licence-note { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+.licence-note code, .licence-warn code { background: #0f0c0b; border: 1px solid var(--line); border-radius: 4px; padding: 0.05em 0.35em; font-family: var(--font-mono); font-size: 0.85em; color: var(--term-path); }
+.licence-warn { color: var(--term-warn); font-weight: 600; }
+.footer-link { background: transparent; border: none; color: var(--brass); cursor: pointer; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; margin: 4px auto 0; display: block; }
